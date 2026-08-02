@@ -1,0 +1,23 @@
+{
+  "name": "python-dev",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "runArgs": [
+    "--network=tools_net"
+  ],
+  "mounts": [
+    // "source=${localWorkspaceFolder}/cloudflare-gateway-ca.crt,target=/usr/local/share/ca-certificates/cloudflare-gateway-ca.crt,type=bind",
+    "source=${localWorkspaceFolder}/.devcontainer/hf-cache,target=/home/vscode/.cache/huggingface,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/.devcontainer/cline,target=/home/vscode/.cline,type=bind,consistency=cached"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ggml-org.llama-vscode",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "saoudrizwan.claude-dev"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo update-ca-certificates && pip install -r requirements.txt || true"
+}
